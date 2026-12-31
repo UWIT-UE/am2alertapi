@@ -38,7 +38,7 @@ Do this in the current Dev Container before changing anything.
 
    ```bash
    export ALERTAPI_URL=https://example.invalid ALERTAPI_TOKEN=local-only ALERT_ORGANIZATION=local
-   python -W error::DeprecationWarning -m hypercorn asgi:am2alertapi:server --bind 127.0.0.1:3080 --workers 2
+   python -W error::DeprecationWarning -m hypercorn asgi:am2alertapi:server --bind 127.0.0.1:3080  --workers 2
    ```
 
    If a dependency, rather than `am2alertapi.py`, raises the warning, upgrading that dependency usually fixes it.
@@ -46,7 +46,7 @@ Do this in the current Dev Container before changing anything.
 
 ## 4. Update related files
 
-- Update the "Python 3.10+" requirement in the [README](../README.md).
+- Update the "Python 3.1x+" requirement in the [README](../README.md).
 - Check the host Python on systemd hosts. [Standalone-deploy](../Standalone-deploy), [systemd-deployment/](../systemd-deployment/) and [run_locally](../run_locally) use the host's Python, not the container's.
 
 ## Rolling back
