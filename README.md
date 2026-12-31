@@ -56,7 +56,23 @@ See example payloads in `tests/` for quick testing:
 - `tests/alertmanager-alert-ok.json`
 - `tests/alertmanager-alert-watchdog.json`
 
-## Run locally (dev)
+## Develop in a VS Code Dev Container
+
+1. Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) and start Docker. For Podman 5+, start Podman and set the VS Code user setting `dev.containers.dockerPath` to `podman` (or the full path to the executable).
+2. Open the repository in VS Code and run **Dev Containers: Reopen in Container** from the Command Palette.
+
+The Dev Container builds from the production `Dockerfile`, so it uses the same Python version (currently 3.10) and installs the same requirements into `/venv`. The integrated terminal and Python extension use that environment; no host Python is required. Run **Dev Containers: Rebuild Container** after changing `Dockerfile` or `requirements.txt`.
+
+The app starts on demand. In the container's integrated terminal, run this from the repository root for a local health check without real credentials:
+
+```bash
+export ALERTAPI_URL=https://example.invalid ALERTAPI_TOKEN=local-only ALERT_ORGANIZATION=local
+hypercorn asgi:am2alertapi:server --bind 127.0.0.1:3080 --workers 2
+```
+
+This runs the code in your checkout rather than the copy baked into the production image. VS Code forwards port 3080; open it from the **Ports** view and visit `/healthz` for a 200 response. Use test AlertAPI credentials and a test endpoint only when you intend to forward test alerts. Don't commit credentials.
+
+## Run locally without a Dev Container
 Use the helper script (creates a venv, installs deps, starts Hypercorn on :3080):
 
 1) Edit `run_locally` and set ALERTAPI_URL, ALERT_ORGANIZATION, and a valid ALERTAPI_TOKEN
