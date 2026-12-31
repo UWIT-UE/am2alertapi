@@ -2,9 +2,6 @@
 # This assumes that you have already activated your dev container
 # with requirements already installed
 
-export PROMETHEUS_MULTIPROC_DIR=/tmp/metric-multi
-rm -rf /tmp/metric-multi; mkdir -p /tmp/metric-multi
-
 export ALERTAPI_TOKEN=YOURTOKEN
 export ALERTAPI_URL=https://barista-eval.s.uw.edu/alert-api/api
 export ALERT_ORGANIZATION="UW-IT"
