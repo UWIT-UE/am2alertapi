@@ -140,7 +140,7 @@ async def alert():
         #await asyncio.sleep(random.uniform(1,10000)/1000)
         try:
             async with httpx.AsyncClient() as api_client:
-                api_response = await api_client.post(alert_endpoint, headers=headers, data=json_alert, timeout=30)
+                api_response = await api_client.post(alert_endpoint, headers=headers, content=json_alert, timeout=30)
         except httpx.TimeoutException:
             server.logger.error('Timeout with alertAPI')
             response_count.labels(api_endpoint='/', status_code='500').inc()
@@ -183,7 +183,7 @@ async def watchdog():
         json_alert = json.dumps(alert)
         try:
             async with httpx.AsyncClient() as api_client:
-                api_response = await api_client.post(keepalive_endpoint, headers=headers, data=json_alert, timeout=30)
+                api_response = await api_client.post(keepalive_endpoint, headers=headers, content=json_alert, timeout=30)
         except httpx.TimeoutException:
             server.logger.error('Timeout with alertAPI keepalive')
             response_count.labels(api_endpoint='/watchdog', status_code='500').inc()

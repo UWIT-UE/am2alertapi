@@ -1,4 +1,4 @@
-FROM python:3.10-slim
+FROM python:3.14-slim
 
 ENV PROMETHEUS_MULTIPROC_DIR=/tmp/metric-multi
 RUN mkdir -p /tmp/metric-multi

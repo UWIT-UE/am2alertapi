@@ -1,4 +1,5 @@
-httpx==0.28.1
-quart==0.20.0
-prometheus-client
-
+httpx==0.29.0
+quart==0.23.1
+# hypercorn 0.19.x raises AttributeError 'HTTPStream' object has no attribute 'app_put' with quart 0.23
+hypercorn==0.18.0
+prometheus-client==0.27.0
