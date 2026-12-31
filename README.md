@@ -29,6 +29,7 @@ Runs as a small Quart web service. You can deploy it with systemd or as a contai
 - POST /watchdog
 	- Accepts the same payload, forwards to AlertAPI /v2/keepalive.
 	- Label watchdog_timeout (minutes) can override the default of 5.
+	- Ignores resolved alerts; returns 200 if no alerts are forwarded.
 
 - GET /healthz → 200
 

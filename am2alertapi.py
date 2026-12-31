@@ -172,7 +172,10 @@ async def watchdog():
 
     data = await request.get_json(force=True, silent=False, cache=True)
     alerts = translate(data)
+    status_code = 200
     for alert in alerts:
+        if alert['urgency'] == 'OK':
+            continue
         if not alert.get('timeout'):
             alert['timeout'] = 5
         json_alert = json.dumps(alert)
@@ -190,9 +193,10 @@ async def watchdog():
         else:
             server.logger.info('Keepalive {}:{} urgency {} timeout {} return_code {}'.format(alert['ci']['name'],
                 alert['component']['name'], alert['urgency'], alert['timeout'], api_response.status_code))
+            status_code = api_response.status_code
 
-    response_count.labels(api_endpoint='/watchdog', status_code=str(api_response.status_code)).inc()
-    return Response(status=api_response.status_code)
+    response_count.labels(api_endpoint='/watchdog', status_code=str(status_code)).inc()
+    return Response(status=status_code)
 
 
 @server.route('/healthz')
