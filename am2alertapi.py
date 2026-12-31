@@ -132,6 +132,7 @@ async def alert():
 
     data = await request.get_json(force=True, silent=False, cache=True)
     alerts = translate(data)
+    status_code = 200
     for alert in alerts:
         json_alert = json.dumps(alert)
 
@@ -151,9 +152,10 @@ async def alert():
         else:
             server.logger.info('Alert {}:{} urgency {} return_code {}'.format(alert['ci']['name'],
                 alert['component']['name'], alert['urgency'], api_response.status_code))
+            status_code = api_response.status_code
 
-    response_count.labels(api_endpoint='/', status_code=str(api_response.status_code)).inc()
-    return Response(status=api_response.status_code)
+    response_count.labels(api_endpoint='/', status_code=str(status_code)).inc()
+    return Response(status=status_code)
 
 
 @server.route('/watchdog', methods=['POST'])
