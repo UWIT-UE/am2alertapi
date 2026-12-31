@@ -11,7 +11,7 @@ Runs as a small Quart web service. You can deploy it with systemd or as a contai
 - Exposes health and Prometheus metrics endpoints
 
 ## Requirements
-- Python 3.10+ (for local/systemd) or a container runtime
+- Python 3.14+ container runtime
 - Network egress to the AlertAPI endpoint
 - These environment variables (required unless noted):
 	- ALERTAPI_TOKEN: Bearer token for AlertAPI access
@@ -61,7 +61,7 @@ See example payloads in `tests/` for quick testing:
 1. Install the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) and start Docker. For Podman 5+, start Podman and set the VS Code user setting `dev.containers.dockerPath` to `podman` (or the full path to the executable).
 2. Open the repository in VS Code and run **Dev Containers: Reopen in Container** from the Command Palette.
 
-The Dev Container builds from the production `Dockerfile`, so it uses the same Python version (currently 3.10) and installs the same requirements into `/venv`. The integrated terminal and Python extension use that environment; no host Python is required. Run **Dev Containers: Rebuild Container** after changing `Dockerfile` or `requirements.txt`.
+The Dev Container builds from the production `Dockerfile`, so it uses the same Python version and installs the same requirements into `/venv`. The integrated terminal and Python extension use that environment; no host Python is required. Run **Dev Containers: Rebuild Container** after changing `Dockerfile` or `requirements.txt`.
 
 The app starts on demand. In the container's integrated terminal, run this from the repository root for a local health check without real credentials:
 

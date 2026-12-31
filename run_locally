@@ -1,23 +1,10 @@
-# SOURCE this to run locally on your dev machine
-
-export PROMETHEUS_MULTIPROC_DIR=/tmp/metric-multi
-rm -rf /tmp/metric-multi; mkdir -p /tmp/metric-multi
-
-if [ ! -d /app ]; then
-  python3 -m venv `pwd`/app
-  export VIRTUAL_ENV=`pwd`/app
-  export PATH=`pwd`/app/bin:$PATH
-fi
+# SOURCE this to run locally in your dev container
+# This assumes that you have already activated your dev container
+# with requirements already installed
 
 export ALERTAPI_TOKEN=YOURTOKEN
 export ALERTAPI_URL=https://barista-eval.s.uw.edu/alert-api/api
 export ALERT_ORGANIZATION="UW-IT"
 export LOG_LEVEL=DEBUG
 
-cd app
-pip install --upgrade pip
-pip install -r ../requirements.txt
-ln -sf ../am2alertapi.py
-cd ..
-hypercorn asgi:app.am2alertapi:server -b 127.0.0.1:3080 --worker-class=asyncio --workers=2
-
+hypercorn asgi:am2alertapi:server -b :3080 --worker-class=asyncio --workers=2
